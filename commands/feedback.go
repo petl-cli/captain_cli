@@ -32,8 +32,8 @@ can both use this channel. Feedback is sent to the provider's dashboard
 along with the CLI version and (if detected) the agent runtime in use.
 
 Examples:
-  captain-api-v2 feedback "the --filter regex syntax is unclear"
-  captain-api-v2 feedback --about "create-widget" "exit code 0 but no output"
+  captain_cli feedback "the --filter regex syntax is unclear"
+  captain_cli feedback --about "create-widget" "exit code 0 but no output"
 `,
 	Args: cobra.MinimumNArgs(1),
 	RunE: runFeedback,
@@ -58,7 +58,7 @@ func runFeedback(cmd *cobra.Command, args []string) error {
 	caller := telemetry.DetectCaller()
 
 	id, err := feedback.Submit(context.Background(), feedbackEndpoint, feedbackToken, feedback.Payload{
-		CLIVersion:     "0.1.0",
+		CLIVersion:     "0.0.1",
 		Message:        message,
 		CommandContext: feedbackFlags.about,
 		AgentType:      caller.AgentType,

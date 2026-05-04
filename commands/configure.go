@@ -9,7 +9,7 @@ import (
 var configureCmd = &cobra.Command{
 	Use:   "configure",
 	Short: "Configure authentication and default settings",
-	Long: `Stores credentials and preferences in ~/.config/captain-api-v2/config.yaml.
+	Long: `Stores credentials and preferences in ~/.config/captain_cli/config.yaml.
 
 Environment variables always take precedence over this file.
 Supported keys: bearer_token, api_key, base_url, output_format`,
@@ -28,6 +28,6 @@ func runConfigure(cmd *cobra.Command, args []string) error {
 	fmt.Printf("Config file: %s\n\n", path)
 	fmt.Println("Set credentials via environment variables or edit the config file directly.")
 	fmt.Println()
-	fmt.Printf("  Base URL:     export %s_BASE_URL=<url>\n", "CAPTAIN_API_V2")
+	fmt.Printf("  Base URL:     export %s_BASE_URL=<url>\n", "CAPTAIN_CLI_")
 	return nil
 }

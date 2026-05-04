@@ -9,7 +9,7 @@ import (
 // agentInstructionsCmd prints the llms.txt content at runtime so agents can
 // include it in their system prompt without needing a separate file:
 //
-//	INSTRUCTIONS=$(captain-api-v2 agent-instructions)
+//	INSTRUCTIONS=$(captain_cli agent-instructions)
 var agentInstructionsCmd = &cobra.Command{
 	Use:   "agent-instructions",
 	Short: "Print machine-readable instructions for AI agents (llms.txt format)",
@@ -18,10 +18,10 @@ and usage patterns optimised for inclusion in an AI agent's system prompt.
 
 Example:
   # Include in Claude Code context:
-  captain-api-v2 agent-instructions > CLAUDE.md
+  captain_cli agent-instructions > CLAUDE.md
 
   # Capture inline:
-  INSTRUCTIONS=$(captain-api-v2 agent-instructions)`,
+  INSTRUCTIONS=$(captain_cli agent-instructions)`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		fmt.Print(agentInstructionsContent)
 		return nil
@@ -34,213 +34,213 @@ func init() {
 
 // agentInstructionsContent is the full llms.txt baked into the binary at build time.
 // Regenerate by re-running the CLI generator against the same OpenAPI spec.
-const agentInstructionsContent = `# captain-api-v2
+const agentInstructionsContent = `# captain_cli
 
 Captain API v2 - Agentic Data Indexing & Retrieval Platform. RESTful API with improved resource-based URLs.
 
-This file is the agent-facing overview of the ` + "`" + `captain-api-v2` + "`" + ` CLI. It explains what the tool does and how to use it well — *not* every flag of every command. For per-command details run ` + "`" + `captain-api-v2 <command> --help` + "`" + ` or ` + "`" + `captain-api-v2 <command> --schema` + "`" + ` (returns JSON).
+This file is the agent-facing overview of the ` + "`" + `captain_cli` + "`" + ` CLI. It explains what the tool does and how to use it well — *not* every flag of every command. For per-command details run ` + "`" + `captain_cli <command> --help` + "`" + ` or ` + "`" + `captain_cli <command> --schema` + "`" + ` (returns JSON).
 
 ## Install
 
-The binary is ` + "`" + `captain-api-v2` + "`" + `. Build from source or download a release.
+The binary is ` + "`" + `captain_cli` + "`" + `. Build from source or download a release.
 
 ## Authentication
 
 -  — set ` + "`" + `CAPTAIN_API_V2_BEARER_TOKEN` + "`" + `
 
-Run ` + "`" + `captain-api-v2 configure` + "`" + ` to set credentials interactively.
+Run ` + "`" + `captain_cli configure` + "`" + ` to set credentials interactively.
 
 ## Commands
 
-captain-api-v2 groups operations by resource. One or two examples per group below — for the full set of commands and flags use ` + "`" + `captain-api-v2 <group> --help` + "`" + `.
+captain_cli groups operations by resource. One or two examples per group below — for the full set of commands and flags use ` + "`" + `captain_cli <group> --help` + "`" + `.
 
 ### ` + "`" + `collections` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 collections change-collection-environment-v2 --collection-name <string> --body '{...}'    # Change Collection Environment
+captain_cli collections change-collection-environment-v2 --collection-name <string> --body '{...}'    # Change Collection Environment
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 collections create-collection-v2 --collection-name <string>    # Create Collection
+captain_cli collections create-collection-v2 --collection-name <string>    # Create Collection
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 collections --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli collections --help` + "`" + `
 
 ### ` + "`" + `companies` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 companies active-investors --company-id <string>    # Get Company Active Investors
+captain_cli companies active-investors --company-id <string>    # Get Company Active Investors
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 companies bio --company-id <string>    # Get Company Bio
+captain_cli companies bio --company-id <string>    # Get Company Bio
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 companies --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli companies --help` + "`" + `
 
 ### ` + "`" + `credit-analysis` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 credit-analysis agreement-detail --company <string>    # Get Agreement Detail
+captain_cli credit-analysis agreement-detail --company <string>    # Get Agreement Detail
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 credit-analysis agreements-search    # Search Credit Agreements
+captain_cli credit-analysis agreements-search    # Search Credit Agreements
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 credit-analysis --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli credit-analysis --help` + "`" + `
 
 ### ` + "`" + `datasets` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 datasets batch-search --body '{...}'    # Batch Search Articles
+captain_cli datasets batch-search --body '{...}'    # Batch Search Articles
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 datasets get-dataset-article --dataset <string> --url <string>    # Get Dataset Article
+captain_cli datasets get-dataset-article --dataset <string> --url <string>    # Get Dataset Article
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 datasets --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli datasets --help` + "`" + `
 
 ### ` + "`" + `deals` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 deals bio --id <string>    # Get Deal Bio
+captain_cli deals bio --id <string>    # Get Deal Bio
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 deals cap-table --id <string>    # Get Deal Cap Table
+captain_cli deals cap-table --id <string>    # Get Deal Cap Table
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 deals --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli deals --help` + "`" + `
 
 ### ` + "`" + `funds` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 funds active-investments --fund-id <string>    # Get Fund Active Investments
+captain_cli funds active-investments --fund-id <string>    # Get Fund Active Investments
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 funds benchmark --fund-id <string>    # Get Fund Benchmark Comparison
+captain_cli funds benchmark --fund-id <string>    # Get Fund Benchmark Comparison
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 funds --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli funds --help` + "`" + `
 
 ### ` + "`" + `general` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 general entity-affiliates --entity-id <string>    # Get Entity Affiliates
+captain_cli general entity-affiliates --entity-id <string>    # Get Entity Affiliates
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 general entity-locations --entity-id <string>    # Get Entity Locations
+captain_cli general entity-locations --entity-id <string>    # Get Entity Locations
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 general --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli general --help` + "`" + `
 
 ### ` + "`" + `indexing` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 indexing index-azure-container-v2 --collection-name <string> --body '{...}'    # Index Azure Container
+captain_cli indexing index-azure-container-v2 --collection-name <string> --body '{...}'    # Index Azure Container
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 indexing index-azure-directory-v2 --collection-name <string> --body '{...}'    # Index Azure Directory
+captain_cli indexing index-azure-directory-v2 --collection-name <string> --body '{...}'    # Index Azure Directory
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 indexing --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli indexing --help` + "`" + `
 
 ### ` + "`" + `investors` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 investors active-investments --id <string>    # Get Investor Active Investments
+captain_cli investors active-investments --id <string>    # Get Investor Active Investments
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 investors bio --id <string>    # Get Investor Bio
+captain_cli investors bio --id <string>    # Get Investor Bio
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 investors --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli investors --help` + "`" + `
 
 ### ` + "`" + `jobs` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 jobs delete-job-v2 --job-id <string>    # Delete Job
+captain_cli jobs delete-job-v2 --job-id <string>    # Delete Job
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 jobs get-job-status-v2 --job-id <string>    # Get Job Status
+captain_cli jobs get-job-status-v2 --job-id <string>    # Get Job Status
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 jobs --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli jobs --help` + "`" + `
 
 ### ` + "`" + `limited-partners` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 limited-partners lps-allocations-actual --lp-id <string>    # Get LP Actual Allocations
+captain_cli limited-partners lps-allocations-actual --lp-id <string>    # Get LP Actual Allocations
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 limited-partners lps-allocations-target --lp-id <string>    # Get LP Target Allocations
+captain_cli limited-partners lps-allocations-target --lp-id <string>    # Get LP Target Allocations
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 limited-partners --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli limited-partners --help` + "`" + `
 
 ### ` + "`" + `patents` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 patents get-by-id --id <string>    # Get Patent Details
+captain_cli patents get-by-id --id <string>    # Get Patent Details
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 patents get-file --entity-id <string>    # Get Patent File
+captain_cli patents get-file --entity-id <string>    # Get Patent File
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 patents --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli patents --help` + "`" + `
 
 ### ` + "`" + `people` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 people bio --person-id <string>    # Enrich Person
+captain_cli people bio --person-id <string>    # Enrich Person
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 people search --q <string>    # Search People
+captain_cli people search --q <string>    # Search People
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 people --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli people --help` + "`" + `
 
 ### ` + "`" + `query` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 query collection-v2 --collection-name <string> --body '{...}'    # Query Collection
+captain_cli query collection-v2 --collection-name <string> --body '{...}'    # Query Collection
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 query --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli query --help` + "`" + `
 
 ### ` + "`" + `sandbox-data` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 sandbox-data fundamentals-lookup-table-values --table-id <string>    # Get Lookup Table Values
+captain_cli sandbox-data fundamentals-lookup-table-values --table-id <string>    # Get Lookup Table Values
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 sandbox-data fundamentals-lookup-tables    # Get Lookup Tables
+captain_cli sandbox-data fundamentals-lookup-tables    # Get Lookup Tables
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 sandbox-data --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli sandbox-data --help` + "`" + `
 
 ### ` + "`" + `service-providers` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 service-providers bio --provider-id <string>    # Get Service Provider Bio
+captain_cli service-providers bio --provider-id <string>    # Get Service Provider Bio
 ` + "`" + `` + "`" + `` + "`" + `
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 service-providers companies --provider-id <string>    # Get Service Provider Company Clients
+captain_cli service-providers companies --provider-id <string>    # Get Service Provider Company Clients
 ` + "`" + `` + "`" + `` + "`" + `
 
-List all commands in this group: ` + "`" + `captain-api-v2 service-providers --help` + "`" + `
+List all commands in this group: ` + "`" + `captain_cli service-providers --help` + "`" + `
 
 
 ## Output and parsing
@@ -248,10 +248,10 @@ List all commands in this group: ` + "`" + `captain-api-v2 service-providers --h
 All output is JSON by default and goes to stdout. Errors go to stderr as a single-line JSON object — stdout stays clean for piping.
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 <cmd> --jq <path>          # extract fields without jq installed (GJSON syntax)
-captain-api-v2 <cmd> -o yaml              # change format: json (default), yaml, table, compact, raw, pretty
-captain-api-v2 <cmd> --dry-run            # print the HTTP request without sending it
-captain-api-v2 <cmd> --schema             # JSON schema of inputs and outputs for that command
+captain_cli <cmd> --jq <path>          # extract fields without jq installed (GJSON syntax)
+captain_cli <cmd> -o yaml              # change format: json (default), yaml, table, compact, raw, pretty
+captain_cli <cmd> --dry-run            # print the HTTP request without sending it
+captain_cli <cmd> --schema             # JSON schema of inputs and outputs for that command
 ` + "`" + `` + "`" + `` + "`" + `
 
 GJSON path examples:
@@ -283,24 +283,24 @@ Error JSON shape on stderr:
 
 ### List then fetch one
 ` + "`" + `` + "`" + `` + "`" + `bash
-ID=$(captain-api-v2 <group> list --jq "items.0.id")
-captain-api-v2 <group> get --id "$ID"
+ID=$(captain_cli <group> list --jq "items.0.id")
+captain_cli <group> get --id "$ID"
 ` + "`" + `` + "`" + `` + "`" + `
 
 ### Capture a created ID
 ` + "`" + `` + "`" + `` + "`" + `bash
-ID=$(captain-api-v2 <group> create [flags] --jq id)
+ID=$(captain_cli <group> create [flags] --jq id)
 ` + "`" + `` + "`" + `` + "`" + `
 
 ### Safe destructive call
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 <group> delete --id X --dry-run    # inspect first
-captain-api-v2 <group> delete --id X              # exit 0 = deleted, 3 = not found
+captain_cli <group> delete --id X --dry-run    # inspect first
+captain_cli <group> delete --id X              # exit 0 = deleted, 3 = not found
 ` + "`" + `` + "`" + `` + "`" + `
 
 ### Branch on exit code
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 <cmd> [flags]
+captain_cli <cmd> [flags]
 case $? in
   0) : success ;;
   2) echo "fix credentials" ;;
@@ -312,11 +312,11 @@ esac
 ## Discovering more
 
 ` + "`" + `` + "`" + `` + "`" + `bash
-captain-api-v2 --help                              # top-level groups
-captain-api-v2 <group> --help                      # commands in a group
-captain-api-v2 <group> <cmd> --help                # flags + description
-captain-api-v2 <group> <cmd> --schema              # JSON schema
-captain-api-v2 agent-instructions                  # this file, embedded in the binary
+captain_cli --help                              # top-level groups
+captain_cli <group> --help                      # commands in a group
+captain_cli <group> <cmd> --help                # flags + description
+captain_cli <group> <cmd> --schema              # JSON schema
+captain_cli agent-instructions                  # this file, embedded in the binary
 ` + "`" + `` + "`" + `` + "`" + `
 
 `

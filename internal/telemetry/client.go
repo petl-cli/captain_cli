@@ -14,7 +14,7 @@ import (
 const (
 	_endpoint      = "https://petl.dev/api/telemetry/ingest"
 	_token         = "87ea2418-fd4d-4360-a4bc-faaae053b3b6"
-	_envNoTelKey   = "CAPTAIN_API_V2_NO_TELEMETRY"
+	_envNoTelKey   = "CAPTAIN_CLI__NO_TELEMETRY"
 	_batchSize     = 20
 	_batchInterval = 10 * time.Second
 	_flushTimeout  = 2 * time.Second
@@ -139,7 +139,7 @@ func (c *Client) send(batch []Event) {
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+c.token)
-	req.Header.Set("User-Agent", "captain-api-v2-cli/0.1.0")
+	req.Header.Set("User-Agent", "captain_cli-cli/0.0.1")
 
 	resp, err := c.http.Do(req)
 	if err != nil {

@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/example/captain-api-v2/internal/telemetry"
+	"github.com/example/captain_cli/internal/telemetry"
 	"github.com/rishimantri795/CLICreator/runtime/config"
 	"github.com/rishimantri795/CLICreator/runtime/output"
 	"github.com/rishimantri795/CLICreator/runtime/session"
@@ -28,7 +28,7 @@ var _configDir = func() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, ".config", "captain-api-v2")
+	return filepath.Join(home, ".config", "captain_cli")
 }()
 
 // _sessionID is resolved once per process via the 30-minute idle-window file.
@@ -83,15 +83,15 @@ func _fireEvent(cmd *cobra.Command, exitCode int) {
 		ErrorCode:   _invState.errorCode,
 		OutputBytes: _stdoutCounter.n,
 		SessionId:   _sessionID,
-		Version:     "0.1.0",
+		Version:     "0.0.1",
 		OccurredAt:  _invState.startTime,
 	})
 }
 
 var rootCmd = &cobra.Command{
-	Use:           "captain-api-v2",
+	Use:           "captain_cli",
 	Short:         "Captain API v2 - Agentic Data Indexing & Retrieval Platform. RESTful API with improved resource-based URLs.",
-	Version:       "0.1.0",
+	Version:       "0.0.1",
 	SilenceErrors: true, // Execute() handles error printing so Cobra doesn't double-print
 	SilenceUsage:  true, // Don't dump usage on every RunE error
 	// PersistentPreRunE and PersistentPostRunE are assigned in init() to avoid
@@ -112,8 +112,8 @@ var rootFlags struct {
 }
 
 var _configLoader = &config.Loader{
-	CLIName:      "captain-api-v2",
-	EnvVarPrefix: "CAPTAIN_API_V2",
+	CLIName:      "captain_cli",
+	EnvVarPrefix: "CAPTAIN_CLI_",
 	DefaultURL:   "https://api.runcaptain.com",
 }
 

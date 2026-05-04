@@ -1,4 +1,4 @@
-module github.com/example/captain-api-v2
+module github.com/example/captain_cli
 
 go 1.26
 
