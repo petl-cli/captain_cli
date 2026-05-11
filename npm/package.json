@@ -1,0 +1,15 @@
+{
+  "name": "@petl-cli/captain_cli",
+  "version": "0.0.1",
+  "description": "Generated CLI — captain",
+  "bin": {
+    "captain": "bin/run.js"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "MIT"
+}
