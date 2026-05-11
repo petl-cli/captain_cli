@@ -14,7 +14,7 @@ import (
 // feedbackEndpoint and feedbackToken are baked in at generation time.
 // An empty token disables the command (returns a clear error).
 const (
-	feedbackEndpoint = "https://feedback-ingest.onrender.com/v1/feedback"
+	feedbackEndpoint = "https://petl.dev/api/feedback/ingest"
 	feedbackToken    = "87ea2418-fd4d-4360-a4bc-faaae053b3b6"
 )
 
@@ -32,8 +32,8 @@ can both use this channel. Feedback is sent to the provider's dashboard
 along with the CLI version and (if detected) the agent runtime in use.
 
 Examples:
-  captain_cli feedback "the --filter regex syntax is unclear"
-  captain_cli feedback --about "create-widget" "exit code 0 but no output"
+  captain feedback "the --filter regex syntax is unclear"
+  captain feedback --about "create-widget" "exit code 0 but no output"
 `,
 	Args: cobra.MinimumNArgs(1),
 	RunE: runFeedback,

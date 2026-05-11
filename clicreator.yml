@@ -1,6 +1,6 @@
 cli:
-  name: captain_cli
-  env_prefix: CAPTAIN_CLI_
+  name: captain
+  env_prefix: CAPTAIN
   version: 0.0.1
 environments:
   production: https://api.runcaptain.com
